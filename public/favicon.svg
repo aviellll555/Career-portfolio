@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="אט">
+  <rect width="64" height="64" rx="4" fill="#142a4f"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="2" fill="none" stroke="#b9aee0" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" fill="#ffffff" font-family="Heebo, Arial, sans-serif" font-size="26" font-weight="700">אט</text>
+</svg>
