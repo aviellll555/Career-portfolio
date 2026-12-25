@@ -64,12 +64,33 @@ if (navLinks.length && "IntersectionObserver" in window) {
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function highlightTarget(id) {
+  document.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target"));
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.classList.add("is-target");
+  window.setTimeout(() => target.classList.remove("is-target"), reduceMotion ? 0 : 2200);
+}
+
+document.querySelectorAll("[data-pin]").forEach((pin) => {
+  pin.addEventListener("click", (event) => {
+    const id = pin.getAttribute("data-pin");
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    highlightTarget(id);
+    history.replaceState(null, "", `#${id}`);
+  });
+});
+
 const caseTabs = Array.from(document.querySelectorAll("[data-case-tab]"));
 const caseCards = Array.from(document.querySelectorAll(".case-card"));
 const caseGrid = document.getElementById("case-grid");
 const casesMore = document.querySelector("[data-cases-more]");
 const PREVIEW_COUNT = 6;
-let caseFilter = "eng";
+let caseFilter = "all";
 let casesExpanded = false;
 
 function visibleCaseCards() {
@@ -78,7 +99,7 @@ function visibleCaseCards() {
 
 function renderCases() {
   const visible = visibleCaseCards();
-  const showAll = caseFilter === "app" || casesExpanded || visible.length <= PREVIEW_COUNT;
+  const showAll = casesExpanded || visible.length <= PREVIEW_COUNT;
   visible.forEach((card, index) => {
     card.hidden = !(showAll || index < PREVIEW_COUNT);
   });
@@ -87,7 +108,7 @@ function renderCases() {
   });
 
   if (casesMore) {
-    const needsToggle = caseFilter !== "app" && visible.length > PREVIEW_COUNT;
+    const needsToggle = visible.length > PREVIEW_COUNT;
     casesMore.hidden = !needsToggle;
     casesMore.setAttribute("aria-expanded", String(casesExpanded && needsToggle));
     casesMore.textContent = casesExpanded
@@ -102,7 +123,7 @@ function renderCases() {
 caseTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     caseFilter = tab.dataset.caseTab;
-    casesExpanded = caseFilter === "app";
+    casesExpanded = false;
     caseTabs.forEach((item) => {
       const active = item === tab;
       item.classList.toggle("is-active", active);
