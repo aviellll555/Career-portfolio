@@ -633,6 +633,81 @@ h2 {
   color: var(--navy);
 }
 
+.ch-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.logo-pill-light {
+  background: #ffffff;
+  border: 1px solid rgba(20, 42, 79, 0.16);
+}
+
+.logo-pill-navy {
+  background: #142a4f;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.logo-banner {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(20, 42, 79, 0.14);
+  border-radius: 6px;
+  padding: 6px 8px;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.logo-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.logo-banner:hover {
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35);
+}
+
+.logo-pill img {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: min(200px, 100%);
+  object-fit: contain;
+}
+
+.logo-pill img[src$="megurim.png"] {
+  height: 52px;
+}
+
+.logo-pill:hover {
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35);
+}
+
+.qc-close .logo-pill {
+  margin-inline-start: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+
 .ch.is-target,
 .qc-close.is-target {
   outline: 3px solid var(--gold);
@@ -662,7 +737,7 @@ h2 {
   color: var(--ink2);
 }
 
-.qc-close a {
+.qc-close p a {
   display: inline-block;
   margin-inline-start: 8px;
   font-weight: 600;
@@ -670,7 +745,7 @@ h2 {
   text-underline-offset: 4px;
 }
 
-.qc-close a:hover {
+.qc-close p a:hover {
   color: var(--navy);
 }
 
@@ -966,26 +1041,36 @@ h2 {
 
 .stamp .main {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
 }
 
-.stamp .ico {
+.logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 112px;
+  height: 60px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 42, 79, 0.12);
+  border-radius: 6px;
   flex: none;
 }
 
-.stamp .ring {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
+.logo-frame-tall {
+  height: 96px;
 }
 
-.stamp .ring2 {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 0.6;
-  stroke-dasharray: 2 2;
-  opacity: 0.7;
+.logo-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .stamp h3 {
@@ -1025,14 +1110,8 @@ h2 {
 
 .stamp.degree .main {
   padding: 24px 20px 26px;
-  align-items: center;
+  align-items: stretch;
   flex: 1;
-}
-
-.stamp.degree .ico {
-  width: 58px;
-  height: 58px;
-  color: var(--indigo2);
 }
 
 .stamp.degree h3 {
@@ -1073,12 +1152,6 @@ h2 {
 .stamp.cert .main {
   padding-top: 16px;
   flex: 1;
-}
-
-.stamp.cert .ico {
-  width: 54px;
-  height: 54px;
-  color: var(--indigo2);
 }
 
 .stamp.cert h3 {
@@ -1212,7 +1285,7 @@ h2 {
 
 footer {
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 16px 0 22px;
+  padding: 16px 0 max(3rem, calc(1.5rem + env(safe-area-inset-bottom)));
   font-size: 13.5px;
   color: var(--on-navy-soft);
   display: flex;
@@ -1417,9 +1490,21 @@ body.lightbox-open {
     font-size: 14.5px;
   }
 
-  .stamp .ico {
-    width: 50px !important;
-    height: 50px !important;
+  .logo-frame {
+    height: 56px;
+  }
+
+  .logo-frame-tall {
+    height: 88px;
+  }
+
+  .logo-pill img {
+    height: 36px;
+    max-width: min(180px, 100%);
+  }
+
+  .logo-pill img[src$="megurim.png"] {
+    height: 48px;
   }
 
   .portrait {
