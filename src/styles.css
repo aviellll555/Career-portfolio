@@ -34,6 +34,21 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -281,6 +296,238 @@ main:focus {
 .mobile-menu a:hover,
 .mobile-menu .nav-ext {
   color: var(--lav);
+}
+
+.logo-marquee {
+  position: relative;
+  z-index: 8;
+  overflow: visible;
+  padding: 28px 0 32px;
+  background:
+    linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.marquee-head {
+  margin-bottom: 18px;
+}
+
+.marquee-shell {
+  position: relative;
+  overflow: visible;
+}
+
+.marquee-viewport {
+  direction: ltr;
+  overflow: hidden;
+  padding: 10px 0 14px;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  direction: ltr;
+  animation: marquee-scroll 52s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 7px;
+}
+
+.logo-marquee:hover .marquee-track,
+.logo-marquee:focus-within .marquee-track,
+.logo-marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.marquee-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 76px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 42, 79, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(20, 42, 79, 0.06);
+}
+
+.marquee-logo.is-navy .marquee-logo-frame {
+  background: #142a4f;
+  border-color: rgba(20, 42, 79, 0.9);
+}
+
+.marquee-logo.is-dark .marquee-logo-frame {
+  background: #0b1220;
+  border-color: rgba(20, 42, 79, 0.35);
+}
+
+.marquee-logo.is-banner .marquee-logo-frame {
+  width: 248px;
+  background: #ffffff;
+  padding: 8px 10px;
+}
+
+.marquee-logo.is-tall .marquee-logo-frame {
+  width: 92px;
+}
+
+.marquee-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.marquee-logo.is-banner img {
+  width: 100%;
+  max-height: 58px;
+}
+
+.marquee-logo.is-tall img {
+  max-height: 58px;
+}
+
+.marquee-logo:hover .marquee-logo-frame,
+.marquee-logo:focus-visible .marquee-logo-frame,
+.marquee-logo[aria-expanded="true"] .marquee-logo-frame {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.28);
+}
+
+.marquee-popover {
+  position: relative;
+  z-index: 9;
+  direction: rtl;
+  text-align: right;
+  margin-top: 4px;
+  padding: 16px 18px 16px 44px;
+  background: #fff;
+  border: 1px solid rgba(20, 42, 79, 0.18);
+  border-inline-start: 4px solid var(--gold-line);
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(20, 42, 79, 0.12);
+}
+
+.marquee-popover-close {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(20, 42, 79, 0.22);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.marquee-kicker {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--goldtext);
+}
+
+.marquee-popover h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.marquee-role {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+
+.marquee-desc {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+.marquee-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lav-ink);
+  text-underline-offset: 3px;
+}
+
+.cred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cred-list-certs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cred-list li {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: start;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid rgba(25, 45, 92, 0.22);
+  border-inline-start: 3px solid var(--indigo2);
+}
+
+.cred-year {
+  font-family: "Rubik", var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lav-ink);
+  direction: ltr;
+  text-align: start;
+}
+
+.cred-list h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.cred-list p {
+  margin: 3px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
 }
 
 .hero-band {
@@ -1512,7 +1759,8 @@ body.lightbox-open {
   }
 
   .stamps.certs,
-  .tools-bar {
+  .tools-bar,
+  .cred-list-certs {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -1573,7 +1821,7 @@ body.lightbox-open {
   .iso-step {
     min-height: 32px;
     font-size: 11px;
-    padding: 2px 3px;
+    padding: 6px 4px;
     white-space: nowrap;
   }
 
@@ -1643,7 +1891,8 @@ body.lightbox-open {
 }
 
 @media (max-width: 600px) {
-  .stamps.certs {
+  .stamps.certs,
+  .cred-list-certs {
     grid-template-columns: 1fr;
   }
 
@@ -1652,11 +1901,44 @@ body.lightbox-open {
     align-items: flex-start;
     gap: 4px;
   }
+
+  .marquee-logo-frame {
+    width: 148px;
+    height: 68px;
+  }
+
+  .marquee-logo.is-banner .marquee-logo-frame {
+    width: 220px;
+  }
+
+  .marquee-popover {
+    padding: 16px 16px 16px 42px;
+  }
 }
 
 @media (max-width: 420px) {
   .wrap {
     padding-inline: 18px;
+  }
+
+  .iso-stage-card {
+    padding: 8px 6px 8px;
+  }
+
+  .iso-steps {
+    gap: 4px;
+  }
+
+  .iso-step {
+    font-size: 11px;
+    padding: 6px 4px;
+    min-height: 34px;
+    letter-spacing: -0.02em;
+  }
+
+  .cred-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   h1 {
@@ -1721,7 +2003,17 @@ body.lightbox-open {
   .skip,
   .site-header,
   .gallery-nav,
-  .lightbox {
+  .lightbox,
+  .marquee-popover {
+    display: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee-group[aria-hidden="true"] {
     display: none !important;
   }
 

@@ -332,6 +332,245 @@ lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => {
   el.addEventListener("click", closeLightbox);
 });
 
+const marqueeRoot = document.querySelector("[data-marquee]");
+const marqueeTrack = document.querySelector("[data-marquee-track]");
+const marqueeGroup = document.querySelector("[data-marquee-group]");
+const marqueePopover = document.querySelector("[data-marquee-popover]");
+const marqueeKicker = document.querySelector("[data-marquee-kicker]");
+const marqueeTitle = document.querySelector("[data-marquee-title]");
+const marqueeRole = document.querySelector("[data-marquee-role]");
+const marqueeDesc = document.querySelector("[data-marquee-desc]");
+const marqueeLink = document.querySelector("[data-marquee-link]");
+const marqueeClose = document.querySelector("[data-marquee-close]");
+const marqueeSection = document.getElementById("logos");
+
+const LOGO_DETAILS = {
+  "shalom-nathan": {
+    kicker: "חברה · ניסיון",
+    title: "שלום את נתן",
+    role: "מנהל בקרת איכות (2026)",
+    desc: "הובלת בקרת איכות, פיקוח בתהליך וליווי מחלקת הבדק בפרויקטי התחדשות עירונית.",
+    href: "https://www.shalom-nathan.co.il/",
+    linkLabel: "לאתר שלום את נתן",
+  },
+  "zvi-ron": {
+    kicker: "חברה · ניסיון",
+    title: "אינג' צבי רון הנדסה ושמאות מקרקעין",
+    role: "התמחות בשמאות מקרקעין וליקויי בנייה",
+    desc: "עבודה לצד מומחה מטעם בית המשפט בחוות דעת הנדסיות ושמאיות.",
+    href: "https://www.zvi-ron.com/",
+    linkLabel: "לאתר צבי רון",
+  },
+  dona: {
+    kicker: "חברה · ניסיון",
+    title: "דונה",
+    role: "מנהל עבודה במחלקת בדק (2023–2024)",
+    desc: 'ניהול בדק במרכז ל-6 פרויקטי מגורים (~800 יח"ד) בראש העין ומודיעין.',
+    href: "https://www.dona.co.il/",
+    linkLabel: "לאתר דונה",
+  },
+  shitufit: {
+    kicker: "חברה · ניסיון",
+    title: "שיתופית",
+    role: "עוזר מנהל עבודה ועוזר בטיחות (2021–2022)",
+    desc: "קבלן ראשי בקריית החינוך רמת אפעל (17 מבני ציבור).",
+    href: "https://www.shitufit.co.il/",
+    linkLabel: "לאתר שיתופית",
+  },
+  megurim: {
+    kicker: "חברה · ניסיון",
+    title: 'מנהלת המגורים של צה"ל',
+    role: "ליווי פרויקטים מהצד היזמי",
+    desc: 'בדיקות כדאיות, זכויות בנייה ותב"עות, קבלת טופס 4 ומסירות לדיירים.',
+    href: "https://www.amutot-megurim.co.il/",
+    linkLabel: "לאתר מנהלת המגורים",
+  },
+  "bar-ilan": {
+    kicker: "השכלה והסמכות",
+    title: "אוניברסיטת בר-אילן",
+    role: "תואר ראשון בשמאות מקרקעין (B.A.)",
+  },
+  "ort-rehovot": {
+    kicker: "השכלה והסמכות",
+    title: "מכללת אורט רחובות",
+    role: "הנדסאי הנדסת בנייה ואדריכלות (עתודה טכנולוגית)",
+  },
+  "ort-modiin": {
+    kicker: "השכלה והסמכות",
+    title: "אורט עירוני ד', מודיעין",
+    role: 'בגרות מלאה — מגמת אדריכלות (10 יח"ל) ופיזיקה (2011–2016)',
+  },
+  "engineers-assoc": {
+    kicker: "השכלה והסמכות",
+    title: "איגוד המהנדסים לבנייה ותשתיות",
+    role: "קורס בקרת איכות בבנייה",
+  },
+  "handasa-bagova": {
+    kicker: "השכלה והסמכות",
+    title: "מכללת הנדסה בגובה",
+    role: "השתלמות בקר בטיחות (2026)",
+  },
+  "appraisers-council": {
+    kicker: "השכלה והסמכות",
+    title: "מועצת שמאי המקרקעין",
+    role: "סיום התמחות בשמאות מקרקעין",
+  },
+  technion: {
+    kicker: "השכלה והסמכות",
+    title: "הטכניון – היחידה ללימודי חוץ",
+    role: "השתלמות מקצועית בענף הבנייה",
+  },
+  "ministry-of-labor": {
+    kicker: "השכלה והסמכות",
+    title: "משרד העבודה",
+    role: "רישום הנדסאי הנדסת בנייה ואדריכלות בפנקס ההנדסאים והטכנאים",
+  },
+  "safety-assistant": {
+    kicker: "השכלה והסמכות",
+    title: "היחידה ללימודי חוץ",
+    role: "הסמכת עוזר בטיחות בבנייה",
+  },
+};
+
+if (marqueeRoot && marqueeTrack && marqueeGroup && marqueePopover && marqueeSection) {
+  let pinnedLogo = null;
+  let hoverLogo = null;
+  let closeTimer = 0;
+
+  if (!reduceMotion) {
+    const clone = marqueeGroup.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("button").forEach((button) => {
+      button.tabIndex = -1;
+    });
+    marqueeTrack.appendChild(clone);
+  }
+
+  const logoButtons = () => Array.from(marqueeRoot.querySelectorAll("[data-logo]"));
+
+  function setExpanded(id) {
+    logoButtons().forEach((button) => {
+      button.setAttribute("aria-expanded", String(button.dataset.logo === id));
+    });
+  }
+
+  function fillPopover(id) {
+    const item = LOGO_DETAILS[id];
+    if (!item || !marqueeKicker || !marqueeTitle || !marqueeRole || !marqueeDesc || !marqueeLink) return;
+    marqueeKicker.textContent = item.kicker;
+    marqueeTitle.textContent = item.title;
+    marqueeRole.textContent = item.role;
+    if (item.desc) {
+      marqueeDesc.hidden = false;
+      marqueeDesc.textContent = item.desc;
+    } else {
+      marqueeDesc.hidden = true;
+      marqueeDesc.textContent = "";
+    }
+    if (item.href) {
+      marqueeLink.hidden = false;
+      marqueeLink.href = item.href;
+      marqueeLink.textContent = item.linkLabel;
+    } else {
+      marqueeLink.hidden = true;
+      marqueeLink.removeAttribute("href");
+      marqueeLink.textContent = "";
+    }
+  }
+
+  function openPopover(id, { pin = false } = {}) {
+    if (!LOGO_DETAILS[id]) return;
+    window.clearTimeout(closeTimer);
+    fillPopover(id);
+    marqueePopover.hidden = false;
+    marqueeSection.classList.add("is-paused");
+    if (pin) pinnedLogo = id;
+    hoverLogo = id;
+    setExpanded(id);
+  }
+
+  function closePopover({ restoreFocus = false } = {}) {
+    window.clearTimeout(closeTimer);
+    const previous = pinnedLogo || hoverLogo;
+    pinnedLogo = null;
+    hoverLogo = null;
+    marqueePopover.hidden = true;
+    marqueeSection.classList.remove("is-paused");
+    setExpanded(null);
+    if (restoreFocus && previous) {
+      marqueeGroup.querySelector(`[data-logo="${previous}"]`)?.focus();
+    }
+  }
+
+  function scheduleClose() {
+    if (pinnedLogo) return;
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      if (!pinnedLogo && !marqueeRoot.matches(":hover") && !marqueeRoot.contains(document.activeElement)) {
+        closePopover();
+      }
+    }, 120);
+  }
+
+  marqueeRoot.addEventListener("pointerover", (event) => {
+    if (event.pointerType && event.pointerType !== "mouse") return;
+    const button = event.target.closest("[data-logo]");
+    if (!button || !marqueeRoot.contains(button)) return;
+    openPopover(button.dataset.logo, { pin: Boolean(pinnedLogo) });
+  });
+
+  marqueeRoot.addEventListener("focusin", (event) => {
+    const button = event.target.closest("[data-logo]");
+    if (!button || !marqueeRoot.contains(button)) return;
+    openPopover(button.dataset.logo, { pin: Boolean(pinnedLogo) });
+  });
+
+  marqueeRoot.addEventListener("pointerleave", (event) => {
+    if (event.pointerType && event.pointerType !== "mouse") return;
+    scheduleClose();
+  });
+
+  marqueeRoot.addEventListener("focusout", (event) => {
+    if (marqueeRoot.contains(event.relatedTarget)) return;
+    if (pinnedLogo) return;
+    scheduleClose();
+  });
+
+  marqueeRoot.addEventListener("click", (event) => {
+    const closeBtn = event.target.closest("[data-marquee-close]");
+    if (closeBtn) {
+      closePopover({ restoreFocus: true });
+      return;
+    }
+    const button = event.target.closest("[data-logo]");
+    if (!button) return;
+    const id = button.dataset.logo;
+    if (pinnedLogo === id && window.matchMedia("(pointer: coarse)").matches) {
+      closePopover();
+      return;
+    }
+    openPopover(id, { pin: true });
+  });
+
+  marqueeClose?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closePopover({ restoreFocus: true });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !marqueePopover.hidden) {
+      event.preventDefault();
+      closePopover({ restoreFocus: true });
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (marqueePopover.hidden) return;
+    if (marqueeRoot.contains(event.target)) return;
+    closePopover();
+  });
+}
+
 document.addEventListener("keydown", (event) => {
   if (!lightbox || lightbox.hidden) return;
   if (event.key === "Escape") {
