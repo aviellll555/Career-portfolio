@@ -663,6 +663,12 @@ h2 {
   border-radius: 6px;
 }
 
+.logo-pill-steel {
+  background: #528ab8;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
 .logo-pill img {
   display: block;
   width: auto;
