@@ -469,6 +469,7 @@ function initMarquee(marqueeRoot) {
   let pinnedLogo = null;
   let hoverLogo = null;
   let closeTimer = 0;
+  let suppressFocusOpen = false;
 
   const logoButtons = () => Array.from(marqueeRoot.querySelectorAll("[data-logo]"));
 
@@ -522,7 +523,11 @@ function initMarquee(marqueeRoot) {
     marqueeSection.classList.remove("is-paused");
     setExpanded(null);
     if (restoreFocus && previous) {
+      suppressFocusOpen = true;
       marqueeGroup.querySelector(`[data-logo="${previous}"]:not([aria-hidden="true"])`)?.focus();
+      window.setTimeout(() => {
+        suppressFocusOpen = false;
+      }, 0);
     }
   }
 
@@ -544,6 +549,7 @@ function initMarquee(marqueeRoot) {
   });
 
   marqueeRoot.addEventListener("focusin", (event) => {
+    if (suppressFocusOpen) return;
     const button = event.target.closest("[data-logo]");
     if (!button || !marqueeRoot.contains(button)) return;
     openPopover(button.dataset.logo, { pin: Boolean(pinnedLogo) });
