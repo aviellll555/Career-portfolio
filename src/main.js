@@ -332,18 +332,6 @@ lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => {
   el.addEventListener("click", closeLightbox);
 });
 
-const marqueeRoot = document.querySelector("[data-marquee]");
-const marqueeTrack = document.querySelector("[data-marquee-track]");
-const marqueeGroup = document.querySelector("[data-marquee-group]");
-const marqueePopover = document.querySelector("[data-marquee-popover]");
-const marqueeKicker = document.querySelector("[data-marquee-kicker]");
-const marqueeTitle = document.querySelector("[data-marquee-title]");
-const marqueeRole = document.querySelector("[data-marquee-role]");
-const marqueeDesc = document.querySelector("[data-marquee-desc]");
-const marqueeLink = document.querySelector("[data-marquee-link]");
-const marqueeClose = document.querySelector("[data-marquee-close]");
-const marqueeSection = document.getElementById("logos");
-
 const LOGO_DETAILS = {
   "shalom-nathan": {
     kicker: "חברה · ניסיון",
@@ -432,25 +420,61 @@ const LOGO_DETAILS = {
   },
 };
 
-if (marqueeRoot && marqueeTrack && marqueeGroup && marqueePopover && marqueeSection) {
+function waitForImages(root) {
+  const images = Array.from(root.querySelectorAll("img"));
+  return Promise.all(
+    images.map((img) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          })
+    )
+  );
+}
+
+function fillMarqueeGroup(group, viewport) {
+  const originals = Array.from(group.children);
+  if (!originals.length) return;
+  let guard = 0;
+  while (group.scrollWidth < viewport.clientWidth + 48 && guard < 8) {
+    originals.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.tabIndex = -1;
+      group.appendChild(clone);
+    });
+    guard += 1;
+  }
+}
+
+function initMarquee(marqueeRoot) {
+  const marqueeTrack = marqueeRoot.querySelector("[data-marquee-track]");
+  const marqueeGroup = marqueeRoot.querySelector("[data-marquee-group]");
+  const marqueeViewport = marqueeRoot.querySelector("[data-marquee-viewport]");
+  const marqueePopover = marqueeRoot.querySelector("[data-marquee-popover]");
+  const marqueeKicker = marqueeRoot.querySelector("[data-marquee-kicker]");
+  const marqueeTitle = marqueeRoot.querySelector("[data-marquee-title]");
+  const marqueeRole = marqueeRoot.querySelector("[data-marquee-role]");
+  const marqueeDesc = marqueeRoot.querySelector("[data-marquee-desc]");
+  const marqueeLink = marqueeRoot.querySelector("[data-marquee-link]");
+  const marqueeClose = marqueeRoot.querySelector("[data-marquee-close]");
+  const marqueeSection = marqueeRoot.closest(".logo-marquee");
+
+  if (!marqueeTrack || !marqueeGroup || !marqueeViewport || !marqueePopover || !marqueeSection) {
+    return null;
+  }
+
   let pinnedLogo = null;
   let hoverLogo = null;
   let closeTimer = 0;
-
-  if (!reduceMotion) {
-    const clone = marqueeGroup.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    clone.querySelectorAll("button").forEach((button) => {
-      button.tabIndex = -1;
-    });
-    marqueeTrack.appendChild(clone);
-  }
 
   const logoButtons = () => Array.from(marqueeRoot.querySelectorAll("[data-logo]"));
 
   function setExpanded(id) {
     logoButtons().forEach((button) => {
-      button.setAttribute("aria-expanded", String(button.dataset.logo === id));
+      button.setAttribute("aria-expanded", String(button.dataset.logo === id && !button.hasAttribute("aria-hidden")));
     });
   }
 
@@ -498,7 +522,7 @@ if (marqueeRoot && marqueeTrack && marqueeGroup && marqueePopover && marqueeSect
     marqueeSection.classList.remove("is-paused");
     setExpanded(null);
     if (restoreFocus && previous) {
-      marqueeGroup.querySelector(`[data-logo="${previous}"]`)?.focus();
+      marqueeGroup.querySelector(`[data-logo="${previous}"]:not([aria-hidden="true"])`)?.focus();
     }
   }
 
@@ -557,19 +581,45 @@ if (marqueeRoot && marqueeTrack && marqueeGroup && marqueePopover && marqueeSect
     closePopover({ restoreFocus: true });
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !marqueePopover.hidden) {
-      event.preventDefault();
-      closePopover({ restoreFocus: true });
-    }
-  });
+  if (!reduceMotion) {
+    waitForImages(marqueeRoot).then(() => {
+      fillMarqueeGroup(marqueeGroup, marqueeViewport);
+      const clone = marqueeGroup.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("button").forEach((button) => {
+        button.tabIndex = -1;
+      });
+      marqueeTrack.appendChild(clone);
+    });
+  }
 
-  document.addEventListener("pointerdown", (event) => {
-    if (marqueePopover.hidden) return;
-    if (marqueeRoot.contains(event.target)) return;
-    closePopover();
-  });
+  return {
+    marqueeRoot,
+    marqueePopover,
+    closePopover,
+    isOpen: () => !marqueePopover.hidden,
+  };
 }
+
+const marquees = Array.from(document.querySelectorAll("[data-marquee]"))
+  .map((root) => initMarquee(root))
+  .filter(Boolean);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const openMarquee = marquees.find((marquee) => marquee.isOpen());
+  if (!openMarquee) return;
+  event.preventDefault();
+  openMarquee.closePopover({ restoreFocus: true });
+});
+
+document.addEventListener("pointerdown", (event) => {
+  marquees.forEach((marquee) => {
+    if (!marquee.isOpen()) return;
+    if (marquee.marqueeRoot.contains(event.target)) return;
+    marquee.closePopover();
+  });
+});
 
 document.addEventListener("keydown", (event) => {
   if (!lightbox || lightbox.hidden) return;

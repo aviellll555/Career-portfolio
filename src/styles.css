@@ -298,6 +298,12 @@ main:focus {
   color: var(--lav);
 }
 
+.anchor-alias {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
 .logo-marquee {
   position: relative;
   z-index: 8;
@@ -306,6 +312,18 @@ main:focus {
   background:
     linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
   border-bottom: 1px solid var(--line);
+}
+
+.logo-marquee-companies {
+  margin: 0 0 8px;
+}
+
+.logo-marquee-edu {
+  margin-top: 36px;
+  background:
+    linear-gradient(180deg, #eef3f9 0%, #f8fafc 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
 }
 
 .marquee-head {
@@ -423,7 +441,8 @@ main:focus {
   direction: rtl;
   text-align: right;
   margin-top: 4px;
-  padding: 16px 18px 16px 44px;
+  padding: 16px 18px;
+  padding-inline-end: 52px;
   background: #fff;
   border: 1px solid rgba(20, 42, 79, 0.18);
   border-inline-start: 4px solid var(--gold-line);
@@ -433,8 +452,9 @@ main:focus {
 
 .marquee-popover-close {
   position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
+  top: 14px;
+  left: 14px;
+  right: auto;
   width: 32px;
   height: 32px;
   border: 1px solid rgba(20, 42, 79, 0.22);
@@ -448,6 +468,7 @@ main:focus {
 
 .marquee-kicker {
   margin: 0 0 4px;
+  padding-inline-end: 44px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -768,7 +789,11 @@ main {
 
 .chapters-band {
   background: var(--paper);
-  padding: 72px 0 48px;
+  padding: 0 0 48px;
+}
+
+.chapters-band > .wrap {
+  padding-top: 36px;
 }
 
 .story {
@@ -1025,15 +1050,26 @@ main {
   margin-top: 12px;
 }
 
-.logo-pill {
+.ch-logos-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logo-pill,
+.logo-bubble {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   max-width: 100%;
+  height: 44px;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
   line-height: 0;
+  box-shadow: 0 6px 14px rgba(20, 42, 79, 0.08);
 }
 
 .logo-pill-light {
@@ -1043,46 +1079,79 @@ main {
 
 .logo-pill-navy {
   background: #142a4f;
+  border: 1px solid rgba(20, 42, 79, 0.9);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
-.logo-banner {
-  display: block;
-  width: 100%;
+.logo-bubble-round {
+  width: 46px;
+  height: 46px;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.logo-banner,
+.logo-bubble-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 240px;
+  height: 38px;
   background: #ffffff;
   border: 1px solid rgba(20, 42, 79, 0.14);
-  border-radius: 6px;
-  padding: 6px 8px;
+  border-radius: 999px;
+  padding: 6px 12px;
   text-decoration: none;
   line-height: 0;
+  box-shadow: 0 6px 14px rgba(20, 42, 79, 0.08);
 }
 
-.logo-banner img {
+.logo-banner img,
+.logo-bubble-banner img {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 54px;
+  width: auto;
+  height: 26px;
+  max-width: 216px;
   object-fit: contain;
 }
 
-.logo-banner:hover {
+.logo-banner:hover,
+.logo-bubble-banner:hover {
   box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35);
 }
 
-.logo-pill img {
+.logo-pill img,
+.logo-bubble img {
   display: block;
   width: auto;
-  height: 40px;
-  max-width: min(200px, 100%);
+  height: 28px;
+  max-width: min(148px, 100%);
   object-fit: contain;
 }
 
+.logo-bubble-round img,
 .logo-pill img[src$="megurim.png"] {
-  height: 52px;
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  object-fit: contain;
 }
 
-.logo-pill:hover {
+.logo-bubble-shalom {
+  height: 42px;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.logo-bubble-shalom img {
+  height: 26px;
+  max-width: min(168px, 100%);
+}
+
+.logo-pill:hover,
+.logo-bubble:hover {
   box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35);
 }
 
@@ -1106,6 +1175,14 @@ main {
   margin: 6px 0 8px;
   font-size: 20px;
   font-weight: 800;
+  color: var(--navy);
+}
+
+.qc-close .qc-lead {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.65;
   color: var(--navy);
 }
 
@@ -1562,6 +1639,69 @@ main {
   color: var(--navy);
 }
 
+.edu-reco-link {
+  margin: 28px 0 0;
+}
+
+.edu-reco-link a {
+  font-weight: 700;
+  color: var(--lav-ink);
+  text-underline-offset: 4px;
+}
+
+#recommendations {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 72px 0 80px;
+}
+
+.reco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 8px;
+}
+
+.reco-card {
+  min-width: 0;
+  padding: 20px 20px 18px;
+  background: #fff;
+  border: 1px solid rgba(25, 45, 92, 0.22);
+  border-top: 3px solid var(--indigo2);
+}
+
+.reco-card-status {
+  border-top-color: var(--gold-line);
+  background: #fbf8f1;
+}
+
+.reco-slot {
+  border-style: dashed;
+  background: var(--draft);
+}
+
+.reco-k {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--goldtext);
+}
+
+.reco-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.reco-card p:last-child {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
 .reco-callout {
   margin-top: 28px;
   padding: 22px 22px 20px;
@@ -1763,6 +1903,10 @@ body.lightbox-open {
   .cred-list-certs {
     grid-template-columns: 1fr 1fr;
   }
+
+  .reco-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 899px) {
@@ -1868,7 +2012,7 @@ body.lightbox-open {
   }
 
   .chapters-band {
-    padding-top: 52px;
+    padding-top: 0;
   }
 
   .case-grid,
@@ -1912,7 +2056,8 @@ body.lightbox-open {
   }
 
   .marquee-popover {
-    padding: 16px 16px 16px 42px;
+    padding: 16px;
+    padding-inline-end: 50px;
   }
 }
 
@@ -1970,13 +2115,32 @@ body.lightbox-open {
     height: 88px;
   }
 
-  .logo-pill img {
-    height: 36px;
-    max-width: min(180px, 100%);
+  .logo-pill img,
+  .logo-bubble img {
+    height: 24px;
+    max-width: min(132px, 100%);
   }
 
+  .logo-bubble-round {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-bubble-round img,
   .logo-pill img[src$="megurim.png"] {
-    height: 48px;
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
+  }
+
+  .logo-banner,
+  .logo-bubble-banner {
+    max-width: min(240px, 100%);
+    height: 36px;
+  }
+
+  .ch-logos-row {
+    flex-wrap: nowrap;
   }
 
   .portrait {
