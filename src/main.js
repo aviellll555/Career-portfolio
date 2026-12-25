@@ -64,6 +64,44 @@ if (navLinks.length && "IntersectionObserver" in window) {
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const story = document.querySelector("[data-story]");
+const isoStage = document.querySelector("[data-iso-stage]");
+const stageCards = Array.from(document.querySelectorAll("[data-stage-card]"));
+const stageButtons = Array.from(document.querySelectorAll("[data-stage-btn]"));
+const STAGE_BY_ID = { ch1: "a", ch2: "b", ch3: "c", qc: "d" };
+let activeStage = "a";
+let jumping = false;
+
+function headerHeight() {
+  return document.querySelector(".site-header")?.getBoundingClientRect().height || 76;
+}
+
+function stickyStageOffset() {
+  if (!isoStage || window.innerWidth >= 900) return 0;
+  return isoStage.getBoundingClientRect().height;
+}
+
+function jumpOffset() {
+  return headerHeight() + stickyStageOffset() + 40;
+}
+
+function setStage(stage) {
+  if (!story || !stage) return;
+  activeStage = stage;
+  story.setAttribute("data-stage", stage);
+  stageCards.forEach((card) => {
+    card.classList.toggle("is-active", card.dataset.stageCard === stage);
+  });
+  stageButtons.forEach((button) => {
+    const on = button.dataset.stageBtn === stage;
+    button.classList.toggle("is-active", on);
+    button.setAttribute("aria-selected", String(on));
+  });
+  document.querySelectorAll(".iso-pin").forEach((pin) => {
+    const id = pin.getAttribute("data-pin");
+    pin.classList.toggle("is-active", STAGE_BY_ID[id] === stage);
+  });
+}
 
 function highlightTarget(id) {
   document.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target"));
@@ -73,17 +111,80 @@ function highlightTarget(id) {
   window.setTimeout(() => target.classList.remove("is-target"), reduceMotion ? 0 : 2200);
 }
 
-document.querySelectorAll("[data-pin]").forEach((pin) => {
-  pin.addEventListener("click", (event) => {
-    const id = pin.getAttribute("data-pin");
-    const target = id ? document.getElementById(id) : null;
-    if (!target) return;
+function jumpToChapter(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const stage = STAGE_BY_ID[id];
+  if (stage) setStage(stage);
+  jumping = true;
+  const top = target.getBoundingClientRect().top + window.scrollY - jumpOffset();
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+  highlightTarget(id);
+  history.replaceState(null, "", `#${id}`);
+  window.setTimeout(() => {
+    jumping = false;
+    updateStageFromScroll();
+  }, reduceMotion ? 40 : 700);
+}
+
+function readingLine() {
+  const top = jumpOffset();
+  return top + Math.min(96, Math.max(36, (window.innerHeight - top) * 0.16));
+}
+
+function updateStageFromScroll() {
+  if (!stageCards.length || jumping) return;
+  const line = readingLine();
+  const first = stageCards[0];
+  const last = stageCards[stageCards.length - 1];
+  const firstRect = first.getBoundingClientRect();
+  const lastRect = last.getBoundingClientRect();
+  const storyRect = story?.getBoundingClientRect();
+
+  if (!storyRect || storyRect.bottom < headerHeight() + 40) {
+    setStage(last.dataset.stageCard);
+    return;
+  }
+
+  if (firstRect.top > line) {
+    setStage(first.dataset.stageCard);
+    return;
+  }
+
+  let active = first;
+  stageCards.forEach((card) => {
+    if (card.getBoundingClientRect().top <= line) active = card;
+  });
+
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 12;
+  if (atBottom && lastRect.top < window.innerHeight) {
+    active = last;
+  }
+
+  setStage(active.dataset.stageCard);
+}
+
+document.querySelectorAll("[data-pin], [data-jump]").forEach((control) => {
+  control.addEventListener("click", (event) => {
+    const id = control.getAttribute("data-pin") || control.getAttribute("data-jump");
+    if (!id || !document.getElementById(id)) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    highlightTarget(id);
-    history.replaceState(null, "", `#${id}`);
+    jumpToChapter(id);
   });
 });
+
+if (stageCards.length) {
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      () => updateStageFromScroll(),
+      { root: null, threshold: [0, 0.1, 0.25, 0.5, 0.75, 1], rootMargin: "-20% 0px -35% 0px" }
+    );
+    stageCards.forEach((card) => observer.observe(card));
+  }
+  window.addEventListener("scroll", updateStageFromScroll, { passive: true });
+  window.addEventListener("resize", updateStageFromScroll);
+  updateStageFromScroll();
+}
 
 const caseTabs = Array.from(document.querySelectorAll("[data-case-tab]"));
 const caseCards = Array.from(document.querySelectorAll(".case-card"));
