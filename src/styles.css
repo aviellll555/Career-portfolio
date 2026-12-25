@@ -663,10 +663,27 @@ h2 {
   border-radius: 6px;
 }
 
-.logo-pill-steel {
-  background: #528ab8;
-  padding: 6px 12px;
+.logo-banner {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(20, 42, 79, 0.14);
   border-radius: 6px;
+  padding: 6px 8px;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.logo-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.logo-banner:hover {
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.35);
 }
 
 .logo-pill img {
@@ -679,11 +696,6 @@ h2 {
 
 .logo-pill img[src$="megurim.png"] {
   height: 52px;
-}
-
-.logo-pill img[src$="zvi-ron.png"] {
-  height: 46px;
-  max-width: min(220px, 100%);
 }
 
 .logo-pill:hover {
@@ -1493,11 +1505,6 @@ body.lightbox-open {
 
   .logo-pill img[src$="megurim.png"] {
     height: 48px;
-  }
-
-  .logo-pill img[src$="zvi-ron.png"] {
-    height: 42px;
-    max-width: min(200px, 100%);
   }
 
   .portrait {
