@@ -9,5 +9,11 @@ export default defineConfig({
     assetsDir: "assets",
     sourcemap: false,
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        accessibility: "accessibility.html",
+      },
+    },
   },
 });
