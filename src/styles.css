@@ -692,12 +692,11 @@ h1 {
 .hero-carousel {
   width: 100%;
   margin: 0;
-  display: grid;
-  justify-items: center;
 }
 
 .hero-stage {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 5;
   min-height: 0;
   max-height: min(62vh, 560px);
@@ -2206,6 +2205,8 @@ body.lightbox-open {
 
   .hero-carousel {
     width: 100%;
+    display: grid;
+    justify-items: center;
   }
 
   .hero-stage {
