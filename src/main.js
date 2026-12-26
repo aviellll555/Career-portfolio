@@ -376,7 +376,6 @@ if (heroCarousel) {
   const slides = Array.from(heroCarousel.querySelectorAll("[data-hero-slide]"));
   const dots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
   const caption = heroCarousel.querySelector("[data-hero-caption]");
-  const reflect = heroCarousel.querySelector("[data-hero-reflect]");
   let heroIndex = 0;
   let heroTimer = 0;
 
@@ -389,7 +388,6 @@ if (heroCarousel) {
       dot.setAttribute("aria-selected", String(active));
     });
     if (caption) caption.textContent = HERO_SLIDES[heroIndex].caption;
-    if (reflect) reflect.src = HERO_SLIDES[heroIndex].src;
   }
 
   function stopHero() {
