@@ -200,6 +200,7 @@ const caseTabs = Array.from(document.querySelectorAll("[data-case-tab]"));
 const caseCards = Array.from(document.querySelectorAll(".case-card"));
 const caseGrid = document.getElementById("case-grid");
 const casesMore = document.querySelector("[data-cases-more]");
+const casesEmpty = document.querySelector("[data-cases-empty]");
 const PREVIEW_COUNT = 6;
 let caseFilter = "all";
 let casesExpanded = false;
@@ -217,6 +218,8 @@ function renderCases() {
   caseCards.forEach((card) => {
     if (!visible.includes(card)) card.hidden = true;
   });
+
+  if (casesEmpty) casesEmpty.hidden = visible.length > 0;
 
   if (casesMore) {
     const needsToggle = visible.length > PREVIEW_COUNT;
@@ -337,6 +340,93 @@ function closeLightbox() {
 document.querySelectorAll("[data-lightbox]").forEach((button) => {
   button.addEventListener("click", () => openLightbox(button));
 });
+
+const fieldFilters = Array.from(document.querySelectorAll("[data-field-filter]"));
+const fieldCards = Array.from(document.querySelectorAll(".field-card"));
+
+fieldFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.fieldFilter;
+    fieldFilters.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    let shown = 0;
+    fieldCards.forEach((card) => {
+      const visible = filter === "all" || card.dataset.company === filter;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    const count = document.querySelector("[data-field-count]");
+    if (count) count.textContent = `${shown} תמונות`;
+  });
+});
+
+const HERO_SLIDES = [
+  { src: "./photos/hero/hero-01.webp", caption: "אביאל טורקולץ" },
+  { src: "./photos/hero/hero-02.webp", caption: "אביאל טורקולץ בעבודה על תוכניות" },
+  { src: "./photos/hero/hero-03.webp", caption: "באתר הבנייה בתקופתי בשיתופית" },
+  { src: "./photos/hero/hero-04.webp", caption: "באתר הבנייה בתקופתי בשיתופית" },
+  { src: "./photos/hero/hero-05.webp", caption: "יום שטח בפרויקט כרמית, במסגרת מסירת דירות לדיירים" },
+];
+
+const heroCarousel = document.querySelector("[data-hero-carousel]");
+if (heroCarousel) {
+  const slides = Array.from(heroCarousel.querySelectorAll("[data-hero-slide]"));
+  const dots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
+  const caption = heroCarousel.querySelector("[data-hero-caption]");
+  const reflect = heroCarousel.querySelector("[data-hero-reflect]");
+  let heroIndex = 0;
+  let heroTimer = 0;
+
+  function showHero(index) {
+    heroIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === heroIndex));
+    dots.forEach((dot, i) => {
+      const active = i === heroIndex;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+    if (caption) caption.textContent = HERO_SLIDES[heroIndex].caption;
+    if (reflect) reflect.src = HERO_SLIDES[heroIndex].src;
+  }
+
+  function stopHero() {
+    window.clearInterval(heroTimer);
+    heroTimer = 0;
+  }
+
+  function startHero() {
+    if (reduceMotion || heroTimer) return;
+    heroTimer = window.setInterval(() => showHero(heroIndex + 1), 5200);
+  }
+
+  heroCarousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => {
+    stopHero();
+    showHero(heroIndex - 1);
+  });
+  heroCarousel.querySelector("[data-hero-next]")?.addEventListener("click", () => {
+    stopHero();
+    showHero(heroIndex + 1);
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      stopHero();
+      showHero(Number(dot.dataset.heroDot));
+    });
+  });
+
+  heroCarousel.addEventListener("mouseenter", stopHero);
+  heroCarousel.addEventListener("mouseleave", startHero);
+  heroCarousel.addEventListener("focusin", stopHero);
+  heroCarousel.addEventListener("focusout", (event) => {
+    if (!heroCarousel.contains(event.relatedTarget)) startHero();
+  });
+
+  showHero(0);
+  startHero();
+}
 
 lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => {
   el.addEventListener("click", closeLightbox);

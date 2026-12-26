@@ -19,7 +19,7 @@
     <div class="wrap">
       <nav class="nav" aria-label="ניווט ראשי">
         <a class="brand" href="#top">
-          <span class="monogram" aria-hidden="true">אט</span>
+          <span class="monogram" aria-hidden="true">AT</span>
           <span>אביאל טורקולץ</span>
         </a>
         <ul class="nav-links" data-nav>
@@ -71,17 +71,40 @@
           </div>
         </div>
         <div class="hero-side">
-          <figure class="portrait">
-
-            <div class="portrait-frame" role="img" aria-label="להשתיל תמונה – פורטרט">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <circle cx="32" cy="24" r="11" />
-                <path d="M12 56c2-12 10-18 20-18s18 6 20 18" />
-              </svg>
-              <span class="frame-text" aria-hidden="true"><strong>להשתיל תמונה</strong></span>
+          <div class="hero-carousel" data-hero-carousel>
+            <div class="hero-stage" data-hero-stage>
+              <figure class="hero-slide is-active" data-hero-slide="0">
+                <img src="./photos/hero/hero-01.webp" alt="אביאל טורקולץ" width="1600" height="1600" />
+              </figure>
+              <figure class="hero-slide" data-hero-slide="1">
+                <img src="./photos/hero/hero-02.webp" alt="אביאל טורקולץ בעבודה על תוכניות" width="1600" height="1600" />
+              </figure>
+              <figure class="hero-slide" data-hero-slide="2">
+                <img src="./photos/hero/hero-03.webp" alt="באתר הבנייה בתקופתי בשיתופית" width="1200" height="1600" />
+              </figure>
+              <figure class="hero-slide" data-hero-slide="3">
+                <img src="./photos/hero/hero-04.webp" alt="באתר הבנייה בתקופתי בשיתופית" width="1024" height="683" />
+              </figure>
+              <figure class="hero-slide" data-hero-slide="4">
+                <img src="./photos/hero/hero-05.webp" alt="יום שטח בפרויקט כרמית, במסגרת מסירת דירות לדיירים" width="1600" height="1200" />
+              </figure>
             </div>
-            <figcaption class="portrait-cap"><strong>פורטרט</strong>יתווסף בהמשך</figcaption>
-          </figure>
+            <div class="hero-reflect" aria-hidden="true">
+              <img data-hero-reflect src="./photos/hero/hero-01.webp" alt="" width="1600" height="1600" />
+            </div>
+            <p class="hero-caption" data-hero-caption>אביאל טורקולץ</p>
+            <div class="hero-controls">
+              <button class="hero-nav" type="button" data-hero-prev aria-label="התמונה הקודמת">‹</button>
+              <div class="hero-dots" role="tablist" aria-label="תמונות הפתיחה">
+                <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" data-hero-dot="0" aria-label="תמונה 1: אביאל טורקולץ"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" data-hero-dot="1" aria-label="תמונה 2: אביאל טורקולץ בעבודה על תוכניות"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" data-hero-dot="2" aria-label="תמונה 3: באתר הבנייה בתקופתי בשיתופית"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" data-hero-dot="3" aria-label="תמונה 4: באתר הבנייה בתקופתי בשיתופית"></button>
+                <button class="hero-dot" type="button" role="tab" aria-selected="false" data-hero-dot="4" aria-label="תמונה 5: יום שטח בפרויקט כרמית"></button>
+              </div>
+              <button class="hero-nav" type="button" data-hero-next aria-label="התמונה הבאה">›</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -243,19 +266,518 @@
       </div>
     </section>
 
+
+    <section id="field" class="field-band" aria-labelledby="field-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="field-h">מהשטח</h2>
+          <small data-field-count>53 תמונות</small>
+        </div>
+        <div class="pills" role="group" aria-label="סינון תמונות שטח לפי חברה">
+          <button class="pill is-active" type="button" data-field-filter="all" aria-pressed="true">הכול</button>
+          <button class="pill" type="button" data-field-filter="shitufit" aria-pressed="false">שיתופית</button>
+          <button class="pill" type="button" data-field-filter="dona" aria-pressed="false">דונה</button>
+          <button class="pill" type="button" data-field-filter="zvi-ron" aria-pressed="false">צבי רון</button>
+          <button class="pill" type="button" data-field-filter="shalom" aria-pressed="false">שלום את נתן</button>
+        </div>
+        <div class="field-grid" data-field-grid>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-03.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-03.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1280" height="960" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-04.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-04.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1280" height="960" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-05.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-05.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-06.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-06.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-07.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-07.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-08.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-08.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="1275" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-09.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-09.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-10.webp" data-caption="אתר הדגל של שיתופית שבו עבדתי">
+                <img src="./photos/gallery/gallery-10.webp" alt="אתר הדגל של שיתופית שבו עבדתי" width="1600" height="805" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">אתר הדגל של שיתופית שבו עבדתי</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-11.webp" data-caption="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-11.webp" alt="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-12.webp" data-caption="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-12.webp" alt="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-13.webp" data-caption="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-13.webp" alt="בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת רטיבות בדירת מגורים בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-14.webp" data-caption="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-14.webp" alt="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-15.webp" data-caption="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-15.webp" alt="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-16.webp" data-caption="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-16.webp" alt="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-17.webp" data-caption="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-17.webp" alt="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-18.webp" data-caption="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-18.webp" alt="בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">בחינת עבודות איטום במרפסת בביקור של מומחה בית משפט, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-19.webp" data-caption="ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות">
+                <img src="./photos/gallery/gallery-19.webp" alt="ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="dona">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-20.webp" data-caption="בחינת ליקויי אינסטלציה במחלקת בדק בדונה">
+                <img src="./photos/gallery/gallery-20.webp" alt="בחינת ליקויי אינסטלציה במחלקת בדק בדונה" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">דונה</span>
+                <span class="field-cap">בחינת ליקויי אינסטלציה במחלקת בדק בדונה</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="dona">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-21.webp" data-caption="בחינת ליקויי אינסטלציה במחלקת בדק בדונה">
+                <img src="./photos/gallery/gallery-21.webp" alt="בחינת ליקויי אינסטלציה במחלקת בדק בדונה" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">דונה</span>
+                <span class="field-cap">בחינת ליקויי אינסטלציה במחלקת בדק בדונה</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-22.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-22.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-23.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-23.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="736" height="984" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-24.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-24.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-25.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-25.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-26.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-26.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-27.webp" data-caption="בקרת איכות בפרויקט הדגל של שלום את נתן בנתניה, כ-212 יח״ד">
+                <img src="./photos/gallery/gallery-27.webp" alt="בקרת איכות בפרויקט הדגל של שלום את נתן בנתניה, כ-212 יח״ד" width="900" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">בקרת איכות בפרויקט הדגל של שלום את נתן בנתניה, כ-212 יח״ד</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-28.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-28.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-29.webp" data-caption="פרויקט יהודה הנשיא, שלום את נתן">
+                <img src="./photos/gallery/gallery-29.webp" alt="פרויקט יהודה הנשיא, שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">פרויקט יהודה הנשיא, שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-30.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-30.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-32.webp" data-caption="עבודה משרדית אצל צבי רון">
+                <img src="./photos/gallery/gallery-32.webp" alt="עבודה משרדית אצל צבי רון" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">עבודה משרדית אצל צבי רון</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-33.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-33.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-34.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-34.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="736" height="982" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-35.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-35.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="736" height="982" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-36.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-36.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-37.webp" data-caption="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-37.webp" alt="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-38.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-38.webp" alt="באתר הבנייה של שיתופית" width="900" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-39.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-39.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-40.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-40.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-41.webp" data-caption="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-41.webp" alt="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-42.webp" data-caption="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-42.webp" alt="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-43.webp" data-caption="ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות">
+                <img src="./photos/gallery/gallery-43.webp" alt="ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור במסגרת סכסוך שכנים בעקבות שיפוץ שפגע בתשתיות ביוב משותפות</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-44.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-44.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-45.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-45.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-46.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-46.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-47.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-47.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-48.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-48.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-49.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-49.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-50.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-50.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shitufit">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-52.webp" data-caption="באתר הבנייה של שיתופית">
+                <img src="./photos/gallery/gallery-52.webp" alt="באתר הבנייה של שיתופית" width="1600" height="900" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שיתופית</span>
+                <span class="field-cap">באתר הבנייה של שיתופית</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-53.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-53.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="dona">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-54.webp" data-caption="בחינת ליקויי אינסטלציה במחלקת בדק בדונה">
+                <img src="./photos/gallery/gallery-54.webp" alt="בחינת ליקויי אינסטלציה במחלקת בדק בדונה" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">דונה</span>
+                <span class="field-cap">בחינת ליקויי אינסטלציה במחלקת בדק בדונה</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-55.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-55.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1600" height="1200" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="shalom">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-56.webp" data-caption="סיור בקרת איכות באתר של שלום את נתן">
+                <img src="./photos/gallery/gallery-56.webp" alt="סיור בקרת איכות באתר של שלום את נתן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">שלום את נתן</span>
+                <span class="field-cap">סיור בקרת איכות באתר של שלום את נתן</span>
+              </figcaption>
+            </figure>
+            <figure class="field-card" data-company="zvi-ron">
+              <button class="field-open" type="button" data-lightbox="./photos/gallery/gallery-57.webp" data-caption="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן">
+                <img src="./photos/gallery/gallery-57.webp" alt="ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן" width="1200" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>
+                <span class="field-company">צבי רון</span>
+                <span class="field-cap">ביקור בחניון להצלבת הממצאים עם חוות דעת שמאית של צבי רון, במסגרת תביעת קבלן</span>
+              </figcaption>
+            </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="cases" aria-labelledby="cases-h">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="cases-h">מקרי שטח</h2>
+          <h2 id="cases-h">מקרי שטח והישגים</h2>
           <small>20 תיקים</small>
         </div>
         <p class="sec-lead">חוות דעת הנדסיות ושמאיות שסייעתי בעריכתן בתקופה שעבדתי בצבי רון הנדסה ושמאות מקרקעין כמנהל תיק הנדסי ומתמחה בשמאות.</p>
 
-        <div class="tabs" role="tablist" aria-label="סינון מקרי שטח">
+        <div class="tabs" role="tablist" aria-label="סינון מקרי שטח והישגים">
           <button class="tab is-active" type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="case-grid" data-case-tab="all">הכול</button>
-          <button class="tab" type="button" role="tab" id="tab-eng" aria-selected="false" aria-controls="case-grid" data-case-tab="eng">הנדסה וליקויי בנייה</button>
+          <button class="tab" type="button" role="tab" id="tab-idf" aria-selected="false" aria-controls="case-grid" data-case-tab="idf">צה״ל</button>
+          <button class="tab" type="button" role="tab" id="tab-qc" aria-selected="false" aria-controls="case-grid" data-case-tab="qc">בקרה ובדק שוטף</button>
+          <button class="tab" type="button" role="tab" id="tab-eng" aria-selected="false" aria-controls="case-grid" data-case-tab="eng">מקרי הנדסה מורכבים</button>
           <button class="tab" type="button" role="tab" id="tab-app" aria-selected="false" aria-controls="case-grid" data-case-tab="app">שמאות מקרקעין</button>
         </div>
+        <p class="cases-empty" data-cases-empty hidden>אין עדיין פריטים בקטגוריה זו.</p>
 
         <div class="case-grid" id="case-grid" role="tabpanel" aria-labelledby="tab-all">
           <article class="case-card" data-group="eng" id="eng-1">
@@ -472,6 +994,50 @@
           <small>12 תמונות</small>
         </div>
 
+
+        <div class="project-lists">
+          <section class="project-list" aria-labelledby="proj-idf-h">
+            <h3 id="proj-idf-h">מנהלת המגורים</h3>
+            <ul>
+              <li>"נאות הכוכב" – נופי רמות א', באר שבע</li>
+              <li>"נאות העופרים" – כרמית</li>
+              <li>"נאות הפרחים" – אור עקיבא</li>
+              <li>"נאות מודיעין" – מודיעין <span class="project-note">פרויקט של מנהלת המגורים</span></li>
+            </ul>
+          </section>
+          <section class="project-list" aria-labelledby="proj-shitufit-h">
+            <h3 id="proj-shitufit-h">שיתופית</h3>
+            <ul>
+              <li>קריית החינוך (סמינר אפעל), רמת אפעל</li>
+            </ul>
+          </section>
+          <section class="project-list" aria-labelledby="proj-dona-h">
+            <h3 id="proj-dona-h">דונה</h3>
+            <ul>
+              <li>דונה בפסגות אפק – ראש העין</li>
+              <li>דונה PRIVATE PARK – מודיעין</li>
+              <li>דונה CROWN – מודיעין</li>
+              <li>מורשת – מודיעין</li>
+              <li>דונה 1 – מע״ר מודיעין</li>
+              <li>דונה 2 – מע״ר מודיעין</li>
+              <li>דונה בנופים – מודיעין</li>
+            </ul>
+          </section>
+          <section class="project-list" aria-labelledby="proj-shalom-h">
+            <h3 id="proj-shalom-h">שלום את נתן</h3>
+            <ul>
+              <li>מינץ בנימין, תל אביב</li>
+              <li>יהודה הנשיא, רמת אביב</li>
+              <li>אינשטיין, תל אביב</li>
+              <li>הזוהר, תל אביב</li>
+              <li>חיים לבנון, תל אביב</li>
+              <li>בן סירא, תל אביב</li>
+              <li>שביל פרנקל 2–6, רמת אביב</li>
+              <li>פרויקט הדגל בנתניה, כ־212 יח״ד</li>
+            </ul>
+          </section>
+        </div>
+
         <div class="pills" role="group" aria-label="סינון פרויקטים לפי חברה">
           <button class="pill is-active" type="button" data-project-filter="all" aria-pressed="true">הכול</button>
           <button class="pill" type="button" data-project-filter="megurim" aria-pressed="false">מנהלת המגורים</button>
@@ -600,209 +1166,139 @@
     <section id="education" aria-labelledby="education-h">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="education-h">השכלה והסמכות</h2>
-          <span class="sec-kicker">סיכום מסודר</span>
+          <h2 id="education-h">השכלה, הסמכות ורישוי</h2>
         </div>
-        <p class="sec-lead">סיכום מרוכז של התארים, הרישום וההסמכות לאורך המסלול.</p>
-      </div>
+        <p class="sec-lead">סיכום מרוכז של התארים, הרישום וההסמכות לאורך המסלול</p>
 
-      <div class="logo-marquee logo-marquee-edu" id="logos-edu" aria-labelledby="logos-edu-h">
-        <div class="wrap">
-          <div class="sec-head marquee-head">
-            <h2 id="logos-edu-h">השכלה, הסמכות ורישוי</h2>
-            <span class="sec-kicker">9 לוגואים</span>
-          </div>
-        </div>
-        <div class="marquee-shell" data-marquee>
-          <div class="marquee-viewport" data-marquee-viewport>
-            <div class="marquee-track" data-marquee-track>
-              <div class="marquee-group" data-marquee-group>
-                <button class="marquee-logo" type="button" data-logo="bar-ilan" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/bar-ilan.png" alt="" width="3473" height="1291" />
-                  </span>
-                  <span class="sr">אוניברסיטת בר-אילן</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="ort-rehovot" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/ort-rehovot.png" alt="" width="183" height="96" />
-                  </span>
-                  <span class="sr">מכללת "אורט" רחובות</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="ort-modiin" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/ort-modiin.png" alt="" width="183" height="96" />
-                  </span>
-                  <span class="sr">תיכון "אורט עירוני ד'", מודיעין</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="engineers-assoc" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/engineers-assoc.png" alt="" width="1200" height="290" />
-                  </span>
-                  <span class="sr">איגוד המהנדסים לבנייה ותשתיות</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="handasa-bagova" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/handasa-bagova.png" alt="" width="657" height="312" />
-                  </span>
-                  <span class="sr">מכללת הנדסה בגובה</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="appraisers-council" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/appraisers-council.png" alt="" width="1280" height="320" />
-                  </span>
-                  <span class="sr">מועצת שמאי המקרקעין</span>
-                </button>
-                <button class="marquee-logo is-tall" type="button" data-logo="technion" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/technion.png" alt="" width="800" height="1322" />
-                  </span>
-                  <span class="sr">הטכניון</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="ministry-of-labor" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/ministry-of-labor.png" alt="" width="1050" height="240" />
-                  </span>
-                  <span class="sr">משרד העבודה</span>
-                </button>
-                <button class="marquee-logo" type="button" data-logo="safety-assistant" aria-expanded="false" aria-controls="marquee-popover-edu">
-                  <span class="marquee-logo-frame">
-                    <img src="./assets/logos/safety-assistant.png" alt="" width="1782" height="249" />
-                  </span>
-                  <span class="sr">עוזר בטיחות מוסמך</span>
-                </button>
-              </div>
+        <ul class="edu-board">
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/bar-ilan.png" alt="אוניברסיטת בר-אילן" width="3473" height="1291" loading="lazy" />
             </div>
-          </div>
-          <div class="wrap">
-            <div class="marquee-popover" id="marquee-popover-edu" hidden role="dialog" aria-modal="false" aria-labelledby="marquee-popover-edu-title" data-marquee-popover>
-              <button class="marquee-popover-close" type="button" data-marquee-close aria-label="סגירת פרטי הלוגו">×</button>
-              <p class="marquee-kicker" data-marquee-kicker></p>
-              <h3 id="marquee-popover-edu-title" data-marquee-title></h3>
-              <p class="marquee-role" data-marquee-role></p>
-              <p class="marquee-desc" data-marquee-desc hidden></p>
-              <a class="marquee-link" data-marquee-link hidden target="_blank" rel="noopener noreferrer"></a>
+            <p class="edu-year"><bdi dir="ltr">2022–2024</bdi></p>
+            <h3>אוניברסיטת בר-אילן</h3>
+            <p>תואר ראשון (B.A) במדעי החברה, בהתמחות שמאות מקרקעין.</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/ort-rehovot.png" alt='מכללת "אורט" רחובות' width="183" height="96" loading="lazy" />
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <div class="group">
-          <div class="glabel"><span>השכלה</span><b>EDU</b></div>
-          <ul class="cred-list">
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2022–2024</bdi></span>
-              <div>
-                <h3>אוניברסיטת בר-אילן</h3>
-                <p>תואר ראשון (B.A) במדעי החברה, בהתמחות שמאות מקרקעין.</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2016–2018</bdi></span>
-              <div>
-                <h3>מכללת "אורט" רחובות</h3>
-                <p>דיפלומת הנדסאי הנדסת בנייה ואדריכלות (עתודה טכנולוגית טרום השירות הצבאי).</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2011–2016</bdi></span>
-              <div>
-                <h3>תיכון "אורט עירוני ד'", מודיעין</h3>
-                <p>בגרות טכנולוגית מלאה, מגמות אדריכלות (10 יח"ל) ופיזיקה (1 יח"ל).</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="group">
-          <div class="glabel"><span>הסמכות והשתלמויות</span><b>CERT</b></div>
-          <ul class="cred-list cred-list-certs">
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2026</bdi></span>
-              <div>
-                <h3>איגוד המהנדסים לבנייה ותשתיות</h3>
-                <p>קורס איכות בבנייה</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2026</bdi></span>
-              <div>
-                <h3>מכללת הנדסה בגובה</h3>
-                <p>השתלמות בקר בטיחות</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2025</bdi></span>
-              <div>
-                <h3>מועצת שמאי המקרקעין</h3>
-                <p>בוגר התמחות בשמאות מקרקעין</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2023–2024</bdi></span>
-              <div>
-                <h3>הטכניון</h3>
-                <p>ניהול פרויקטים בבנייה</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2020–2022</bdi></span>
-              <div>
-                <h3>משרד העבודה</h3>
-                <p>מאתר ליקויי בנייה – תעודה ממשלתית מטעם משרד העבודה</p>
-              </div>
-            </li>
-            <li>
-              <span class="cred-year"><bdi dir="ltr">2021</bdi></span>
-              <div>
-                <h3>עוזר בטיחות מוסמך</h3>
-                <p>היחידה ללימודי חוץ</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+            <p class="edu-year"><bdi dir="ltr">2016–2018</bdi></p>
+            <h3>מכללת "אורט" רחובות</h3>
+            <p>דיפלומת הנדסאי הנדסת בנייה ואדריכלות (עתודה טכנולוגית טרום השירות הצבאי).</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/ort-modiin.png" alt="תיכון אורט עירוני ד׳, מודיעין" width="183" height="96" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2011–2016</bdi></p>
+            <h3>תיכון "אורט עירוני ד'", מודיעין</h3>
+            <p>בגרות טכנולוגית מלאה, מגמות אדריכלות (10 יח"ל) ופיזיקה (1 יח"ל).</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/engineers-assoc.png" alt="איגוד המהנדסים לבנייה ותשתיות" width="1200" height="290" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2026</bdi></p>
+            <h3>איגוד המהנדסים לבנייה ותשתיות</h3>
+            <p>קורס איכות בבנייה</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/handasa-bagova.png" alt="מכללת הנדסה בגובה" width="657" height="312" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2026</bdi></p>
+            <h3>מכללת הנדסה בגובה</h3>
+            <p>השתלמות בקר בטיחות</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/appraisers-council.png" alt="מועצת שמאי המקרקעין" width="1280" height="320" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2025</bdi></p>
+            <h3>מועצת שמאי המקרקעין</h3>
+            <p>בוגר התמחות בשמאות מקרקעין</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo edu-logo-tall">
+              <img src="./assets/logos/technion.png" alt="הטכניון" width="800" height="1322" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2023–2024</bdi></p>
+            <h3>הטכניון</h3>
+            <p>ניהול פרויקטים בבנייה</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/ministry-of-labor.png" alt="משרד העבודה" width="1050" height="240" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2020–2022</bdi></p>
+            <h3>משרד העבודה</h3>
+            <p>מאתר ליקויי בנייה – תעודה ממשלתית מטעם משרד העבודה</p>
+          </li>
+          <li class="edu-tile">
+            <div class="edu-logo">
+              <img src="./assets/logos/safety-assistant.png" alt="עוזר בטיחות מוסמך" width="1782" height="249" loading="lazy" />
+            </div>
+            <p class="edu-year"><bdi dir="ltr">2021</bdi></p>
+            <h3>עוזר בטיחות מוסמך</h3>
+            <p>היחידה ללימודי חוץ</p>
+          </li>
+        </ul>
 
         <div class="tools-bar" aria-labelledby="tools-h">
           <p class="tools-label" id="tools-h">כלי AI ותוכנות מקצועיות</p>
-          <ul class="tools-logos">
-            <li class="tool-pill">
-              <img src="./assets/tools/claude.svg" alt="" width="28" height="28" />
-              <span>Claude</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/grok.svg" alt="" width="28" height="28" />
-              <span>Grok Bot</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/salesforce.svg" alt="" width="28" height="28" />
-              <span>Salesforce</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/cemento.png" alt="" width="28" height="28" />
-              <span>Cemento</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/autocad.svg" alt="" width="28" height="28" />
-              <span>AutoCAD</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/ms-project.svg" alt="" width="28" height="28" />
-              <span>MS Project</span>
-            </li>
-            <li class="tool-pill">
-              <img src="./assets/tools/gis.svg" alt="" width="28" height="28" />
-              <span>GIS</span>
-            </li>
-            <li class="tool-pill tool-pill-office">
-              <span class="office-marks" aria-hidden="true">
-                <img src="./assets/tools/word.svg" alt="" width="22" height="22" />
-                <img src="./assets/tools/excel.svg" alt="" width="22" height="22" />
-                <img src="./assets/tools/powerpoint.svg" alt="" width="22" height="22" />
-              </span>
-              <span>Microsoft Office</span>
-            </li>
-          </ul>
+          <div class="tools-groups">
+            <div class="tools-group">
+              <p class="tools-group-label">כלי AI</p>
+              <ul class="tools-logos">
+                <li class="tool-item">
+                  <img src="./assets/tools/claude.svg" alt="" width="36" height="36" />
+                  <span>Claude</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/grok.svg" alt="" width="36" height="36" />
+                  <span>Grok Bot</span>
+                </li>
+              </ul>
+            </div>
+            <div class="tools-group">
+              <p class="tools-group-label">תוכנות מקצועיות</p>
+              <ul class="tools-logos">
+                <li class="tool-item">
+                  <img src="./assets/tools/salesforce.svg" alt="" width="36" height="36" />
+                  <span>Salesforce</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/cemento.png" alt="" width="36" height="36" />
+                  <span>Cemento</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/autocad.svg" alt="" width="36" height="36" />
+                  <span>AutoCAD</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/ms-project.svg" alt="" width="36" height="36" />
+                  <span>MS Project</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/gis.svg" alt="" width="36" height="36" />
+                  <span>GIS</span>
+                </li>
+                <li class="tool-item tool-item-office">
+                  <span class="office-marks" aria-hidden="true">
+                    <img src="./assets/tools/word.svg" alt="" width="28" height="28" />
+                    <img src="./assets/tools/excel.svg" alt="" width="28" height="28" />
+                    <img src="./assets/tools/powerpoint.svg" alt="" width="28" height="28" />
+                  </span>
+                  <span>Microsoft Office</span>
+                </li>
+                <li class="tool-item">
+                  <img src="./assets/tools/monday.svg" alt="" width="36" height="36" />
+                  <span>monday.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
           <p class="tools-langs"><strong>שפות:</strong> עברית – שפת אם · רוסית – ברמת שפת אם · אנגלית – רמה גבוהה</p>
         </div>
 
@@ -824,6 +1320,17 @@
         </div>
       </div>
     </section>
+
+    <section id="certificates" aria-labelledby="certificates-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="certificates-h">תעודות</h2>
+        </div>
+        <div class="cta reco-download">
+          <a class="btn btn-primary" href="./Aviel_Turkoltz_Certificates.pdf" target="_blank" rel="noopener">להורדת תעודות (PDF)</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <section class="contact-band" id="contact" aria-labelledby="contact-h">
@@ -840,6 +1347,7 @@
             <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/aviel-tourkoults-457312239" target="_blank" rel="noopener noreferrer">הפרופיל שלי ב-LinkedIn<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
             <li><span class="k">קורות חיים</span><a href="./Aviel_Turkoltz_CV.pdf" download="אביאל טורקולץ - קורות חיים - ניהול בקרת איכות.pdf">להורדת קורות חיים (PDF)</a></li>
             <li><span class="k">המלצות</span><a href="#recommendations">המלצות מעסיקים וגיליונות ציונים</a></li>
+            <li><span class="k">תעודות</span><a href="./Aviel_Turkoltz_Certificates.pdf" target="_blank" rel="noopener">להורדת תעודות (PDF)</a></li>
           </ul>
         </div>
       </div>
