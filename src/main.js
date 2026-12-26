@@ -64,6 +64,15 @@ if (navLinks.length && "IntersectionObserver" in window) {
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waFloat = document.querySelector(".wa-float");
+function updateWaFloat() {
+  if (!waFloat) return;
+  waFloat.classList.toggle("is-visible", window.scrollY > 280);
+}
+if (waFloat) {
+  updateWaFloat();
+  window.addEventListener("scroll", updateWaFloat, { passive: true });
+}
 const story = document.querySelector("[data-story]");
 const isoStage = document.querySelector("[data-iso-stage]");
 const stageCards = Array.from(document.querySelectorAll("[data-stage-card]"));
@@ -201,9 +210,7 @@ const caseCards = Array.from(document.querySelectorAll(".case-card"));
 const caseGrid = document.getElementById("case-grid");
 const casesMore = document.querySelector("[data-cases-more]");
 const casesEmpty = document.querySelector("[data-cases-empty]");
-const PREVIEW_COUNT = 6;
-let caseFilter = caseTabs[0]?.dataset.caseTab || "";
-let casesExpanded = false;
+let caseFilter = caseTabs[0]?.dataset.caseTab || "eng";
 
 function visibleCaseCards() {
   return caseCards.filter((card) => card.dataset.group === caseFilter);
@@ -211,24 +218,15 @@ function visibleCaseCards() {
 
 function renderCases() {
   const visible = visibleCaseCards();
-  const showAll = casesExpanded || visible.length <= PREVIEW_COUNT;
-  visible.forEach((card, index) => {
-    card.hidden = !(showAll || index < PREVIEW_COUNT);
+  visible.forEach((card) => {
+    card.hidden = false;
   });
   caseCards.forEach((card) => {
     if (!visible.includes(card)) card.hidden = true;
   });
 
   if (casesEmpty) casesEmpty.hidden = visible.length > 0;
-
-  if (casesMore) {
-    const needsToggle = visible.length > PREVIEW_COUNT;
-    casesMore.hidden = !needsToggle;
-    casesMore.setAttribute("aria-expanded", String(casesExpanded && needsToggle));
-    casesMore.textContent = casesExpanded
-      ? "הצג פחות"
-      : `הצג את כל המקרים (${visible.length})`;
-  }
+  if (casesMore) casesMore.hidden = true;
 
   const activeTab = caseTabs.find((tab) => tab.dataset.caseTab === caseFilter);
   if (caseGrid && activeTab) caseGrid.setAttribute("aria-labelledby", activeTab.id);
@@ -237,7 +235,6 @@ function renderCases() {
 caseTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     caseFilter = tab.dataset.caseTab;
-    casesExpanded = false;
     caseTabs.forEach((item) => {
       const active = item === tab;
       item.classList.toggle("is-active", active);
@@ -256,16 +253,6 @@ caseTabs.forEach((tab) => {
     next.click();
   });
 });
-
-if (casesMore) {
-  casesMore.addEventListener("click", () => {
-    casesExpanded = !casesExpanded;
-    renderCases();
-    if (!casesExpanded) {
-      document.getElementById("cases")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    }
-  });
-}
 
 renderCases();
 
@@ -325,6 +312,14 @@ function lightboxFocusables() {
   );
 }
 
+function setPageInert(on) {
+  Array.from(document.body.children).forEach((el) => {
+    if (el === lightbox || el.tagName === "SCRIPT") return;
+    if (on) el.setAttribute("inert", "");
+    else el.removeAttribute("inert");
+  });
+}
+
 function openLightbox(trigger) {
   if (!lightbox || !lightboxImg || !lightboxCap || !lightboxDialog) return;
   lightboxTrigger = trigger;
@@ -333,6 +328,7 @@ function openLightbox(trigger) {
   lightboxCap.textContent = trigger.dataset.caption || "";
   lightbox.hidden = false;
   document.body.classList.add("lightbox-open");
+  setPageInert(true);
   lightboxDialog.focus();
 }
 
@@ -340,6 +336,7 @@ function closeLightbox() {
   if (!lightbox || lightbox.hidden) return;
   lightbox.hidden = true;
   document.body.classList.remove("lightbox-open");
+  setPageInert(false);
   lightboxImg.removeAttribute("src");
   lightboxTrigger?.focus();
 }
@@ -383,10 +380,16 @@ if (heroCarousel) {
   const dots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
   let heroIndex = 0;
   let heroTimer = 0;
+  let heroUserPaused = false;
+  const pauseBtn = heroCarousel.querySelector("[data-hero-pause]");
 
   function showHero(index) {
     heroIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === heroIndex));
+    slides.forEach((slide, i) => {
+      const active = i === heroIndex;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
     dots.forEach((dot, i) => {
       const active = i === heroIndex;
       dot.classList.toggle("is-active", active);
@@ -400,9 +403,22 @@ if (heroCarousel) {
   }
 
   function startHero() {
-    if (reduceMotion || heroTimer) return;
+    if (reduceMotion || heroUserPaused || heroTimer) return;
     heroTimer = window.setInterval(() => showHero(heroIndex + 1), 5200);
   }
+
+  function setHeroPaused(paused) {
+    heroUserPaused = paused;
+    if (pauseBtn) {
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "הפעלה" : "השהיה";
+    }
+    if (paused) stopHero();
+    else startHero();
+  }
+
+  pauseBtn?.addEventListener("click", () => setHeroPaused(!heroUserPaused));
+  if (reduceMotion) setHeroPaused(true);
 
   heroCarousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => {
     stopHero();
@@ -478,7 +494,7 @@ const LOGO_DETAILS = {
   "bar-ilan": {
     kicker: "השכלה והסמכות",
     title: "אוניברסיטת בר-אילן",
-    role: "2022–2024 · תואר ראשון (B.A) במדעי החברה, בהתמחות שמאות מקרקעין.",
+    role: "2022–2025 · תואר ראשון (B.A) במדעי החברה, בהתמחות שמאות מקרקעין.",
   },
   "ort-rehovot": {
     kicker: "השכלה והסמכות",
@@ -508,12 +524,12 @@ const LOGO_DETAILS = {
   technion: {
     kicker: "השכלה והסמכות",
     title: "הטכניון",
-    role: "2023–2024 · ניהול פרויקטים בבנייה",
+    role: "2024 · ניהול פרויקטים בבנייה",
   },
   "ministry-of-labor": {
     kicker: "השכלה והסמכות",
     title: "משרד העבודה",
-    role: "2020–2022 · מאתר ליקויי בנייה – תעודה ממשלתית מטעם משרד העבודה",
+    role: "2022–2023 · מאתר ליקויי בנייה – תעודה ממשלתית מטעם משרד העבודה",
   },
   "safety-assistant": {
     kicker: "השכלה והסמכות",
@@ -545,6 +561,10 @@ function fillMarqueeGroup(group, viewport) {
       const clone = node.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
       clone.tabIndex = -1;
+      clone.querySelectorAll("button, a, [tabindex]").forEach((el) => {
+        el.tabIndex = -1;
+        el.setAttribute("aria-hidden", "true");
+      });
       group.appendChild(clone);
     });
     guard += 1;
@@ -605,15 +625,23 @@ function initMarquee(marqueeRoot) {
     }
   }
 
-  function openPopover(id, { pin = false } = {}) {
+  function popoverFocusables() {
+    return Array.from(marqueePopover.querySelectorAll("button, [href]")).filter(
+      (el) => !el.hidden && !el.hasAttribute("disabled")
+    );
+  }
+
+  function openPopover(id, { pin = false, moveFocus = false } = {}) {
     if (!LOGO_DETAILS[id]) return;
     window.clearTimeout(closeTimer);
     fillPopover(id);
     marqueePopover.hidden = false;
+    marqueePopover.setAttribute("aria-modal", pin ? "true" : "false");
     marqueeSection.classList.add("is-paused");
     if (pin) pinnedLogo = id;
     hoverLogo = id;
     setExpanded(id);
+    if (moveFocus) marqueeClose?.focus();
   }
 
   function closePopover({ restoreFocus = false } = {}) {
@@ -622,6 +650,7 @@ function initMarquee(marqueeRoot) {
     pinnedLogo = null;
     hoverLogo = null;
     marqueePopover.hidden = true;
+    marqueePopover.setAttribute("aria-modal", "false");
     marqueeSection.classList.remove("is-paused");
     setExpanded(null);
     if (restoreFocus && previous) {
@@ -681,7 +710,7 @@ function initMarquee(marqueeRoot) {
       closePopover();
       return;
     }
-    openPopover(id, { pin: true });
+    openPopover(id, { pin: true, moveFocus: true });
   });
 
   marqueeClose?.addEventListener("click", (event) => {
@@ -696,10 +725,36 @@ function initMarquee(marqueeRoot) {
       clone.setAttribute("aria-hidden", "true");
       clone.querySelectorAll("button").forEach((button) => {
         button.tabIndex = -1;
+        button.setAttribute("aria-hidden", "true");
+        button.setAttribute("tabindex", "-1");
       });
       marqueeTrack.appendChild(clone);
     });
   }
+
+  const pauseBtn = document.querySelector(`[data-marquee-pause="${marqueeSection.id === "logos-companies" ? "companies" : ""}"]`)
+    || marqueeSection.querySelector("[data-marquee-pause]");
+  pauseBtn?.addEventListener("click", () => {
+    const paused = !marqueeSection.classList.contains("is-user-paused");
+    marqueeSection.classList.toggle("is-user-paused", paused);
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "הפעלת הלוגואים" : "השהיית הלוגואים";
+  });
+
+  marqueePopover.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || marqueePopover.hidden || marqueePopover.getAttribute("aria-modal") !== "true") return;
+    const items = popoverFocusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   return {
     marqueeRoot,
@@ -757,25 +812,42 @@ function initEduMarquee() {
     wrapScroll();
   });
 
-  if (reduceMotion) return;
+  if (reduceMotion) {
+    const eduPauseBtn = document.querySelector("[data-edu-pause]");
+    if (eduPauseBtn) {
+      eduPauseBtn.setAttribute("aria-pressed", "true");
+      eduPauseBtn.textContent = "הפעלת פס ההשכלה";
+    }
+    return;
+  }
 
   const clone = group.cloneNode(true);
   clone.setAttribute("aria-hidden", "true");
   clone.querySelectorAll("[tabindex]").forEach((node) => {
     node.tabIndex = -1;
+    node.setAttribute("aria-hidden", "true");
   });
   track.appendChild(clone);
   looping = true;
 
   let paused = false;
+  let userPaused = false;
   let last = 0;
   const speed = 34;
   const canHover = window.matchMedia("(hover: hover)").matches;
+  const eduPauseBtn = document.querySelector("[data-edu-pause]");
 
   const shouldPause = () =>
     paused ||
+    userPaused ||
     (canHover && root.matches(":hover")) ||
     root.contains(document.activeElement);
+
+  eduPauseBtn?.addEventListener("click", () => {
+    userPaused = !userPaused;
+    eduPauseBtn.setAttribute("aria-pressed", String(userPaused));
+    eduPauseBtn.textContent = userPaused ? "הפעלת פס ההשכלה" : "השהיית פס ההשכלה";
+  });
 
   const tick = (now) => {
     if (!last) last = now;
