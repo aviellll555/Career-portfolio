@@ -202,11 +202,11 @@ const caseGrid = document.getElementById("case-grid");
 const casesMore = document.querySelector("[data-cases-more]");
 const casesEmpty = document.querySelector("[data-cases-empty]");
 const PREVIEW_COUNT = 6;
-let caseFilter = "all";
+let caseFilter = caseTabs[0]?.dataset.caseTab || "";
 let casesExpanded = false;
 
 function visibleCaseCards() {
-  return caseCards.filter((card) => caseFilter === "all" || card.dataset.group === caseFilter);
+  return caseCards.filter((card) => card.dataset.group === caseFilter);
 }
 
 function renderCases() {
@@ -290,20 +290,27 @@ function scrollGallery(direction) {
 galleryPrev?.addEventListener("click", () => scrollGallery(-1));
 galleryNext?.addEventListener("click", () => scrollGallery(1));
 
+function applyProjectFilter(filter) {
+  projectFilters.forEach((item) => {
+    const active = item.dataset.projectFilter === filter;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+  galleryCards.forEach((card) => {
+    card.hidden = card.dataset.company !== filter;
+  });
+  if (gallery) gallery.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
 projectFilters.forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.dataset.projectFilter;
-    projectFilters.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    galleryCards.forEach((card) => {
-      card.hidden = !(filter === "all" || card.dataset.company === filter);
-    });
-    if (gallery) gallery.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    applyProjectFilter(button.dataset.projectFilter);
   });
 });
+
+if (projectFilters.length) {
+  applyProjectFilter(projectFilters[0].dataset.projectFilter);
+}
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -344,38 +351,36 @@ document.querySelectorAll("[data-lightbox]").forEach((button) => {
 const fieldFilters = Array.from(document.querySelectorAll("[data-field-filter]"));
 const fieldCards = Array.from(document.querySelectorAll(".field-card"));
 
+function applyFieldFilter(filter) {
+  fieldFilters.forEach((item) => {
+    const active = item.dataset.fieldFilter === filter;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+  let shown = 0;
+  fieldCards.forEach((card) => {
+    const visible = card.dataset.company === filter;
+    card.hidden = !visible;
+    if (visible) shown += 1;
+  });
+  const count = document.querySelector("[data-field-count]");
+  if (count) count.textContent = `${shown} תמונות`;
+}
+
 fieldFilters.forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.dataset.fieldFilter;
-    fieldFilters.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    let shown = 0;
-    fieldCards.forEach((card) => {
-      const visible = filter === "all" || card.dataset.company === filter;
-      card.hidden = !visible;
-      if (visible) shown += 1;
-    });
-    const count = document.querySelector("[data-field-count]");
-    if (count) count.textContent = `${shown} תמונות`;
+    applyFieldFilter(button.dataset.fieldFilter);
   });
 });
 
-const HERO_SLIDES = [
-  { src: "./photos/hero/hero-01.webp", caption: "אביאל טורקולץ" },
-  { src: "./photos/hero/hero-02.webp", caption: "אביאל טורקולץ בעבודה על תוכניות" },
-  { src: "./photos/hero/hero-03.webp", caption: "באתר הבנייה בתקופתי בשיתופית" },
-  { src: "./photos/hero/hero-04.webp", caption: "באתר הבנייה בתקופתי בשיתופית" },
-  { src: "./photos/hero/hero-05.webp", caption: "יום שטח בפרויקט כרמית, במסגרת מסירת דירות לדיירים" },
-];
+if (fieldFilters.length) {
+  applyFieldFilter(fieldFilters[0].dataset.fieldFilter);
+}
 
 const heroCarousel = document.querySelector("[data-hero-carousel]");
 if (heroCarousel) {
   const slides = Array.from(heroCarousel.querySelectorAll("[data-hero-slide]"));
   const dots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
-  const caption = heroCarousel.querySelector("[data-hero-caption]");
   let heroIndex = 0;
   let heroTimer = 0;
 
@@ -387,7 +392,6 @@ if (heroCarousel) {
       dot.classList.toggle("is-active", active);
       dot.setAttribute("aria-selected", String(active));
     });
-    if (caption) caption.textContent = HERO_SLIDES[heroIndex].caption;
   }
 
   function stopHero() {
