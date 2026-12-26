@@ -725,6 +725,86 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 
+function initEduMarquee() {
+  const root = document.querySelector("[data-edu-marquee]");
+  const viewport = root?.querySelector("[data-edu-viewport]");
+  const track = root?.querySelector("[data-edu-track]");
+  const group = root?.querySelector("[data-edu-group]");
+  if (!root || !viewport || !track || !group) return;
+
+  let looping = false;
+  const wrapScroll = () => {
+    if (!looping) return;
+    const half = group.getBoundingClientRect().width;
+    if (half <= 0) return;
+    if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
+    if (viewport.scrollLeft < 0) viewport.scrollLeft += half;
+  };
+
+  viewport.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "Home" && event.key !== "End") {
+      return;
+    }
+    event.preventDefault();
+    const step = Math.max(220, Math.round(viewport.clientWidth * 0.7));
+    if (event.key === "Home") viewport.scrollLeft = 0;
+    else if (event.key === "End") viewport.scrollLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    else viewport.scrollBy({ left: event.key === "ArrowLeft" ? -step : step, behavior: "auto" });
+    wrapScroll();
+  });
+
+  if (reduceMotion) return;
+
+  const clone = group.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.querySelectorAll("[tabindex]").forEach((node) => {
+    node.tabIndex = -1;
+  });
+  track.appendChild(clone);
+  looping = true;
+
+  let paused = false;
+  let last = 0;
+  const speed = 34;
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
+  const shouldPause = () =>
+    paused ||
+    (canHover && root.matches(":hover")) ||
+    root.contains(document.activeElement);
+
+  const tick = (now) => {
+    if (!last) last = now;
+    const dt = Math.min(48, now - last);
+    last = now;
+    if (!shouldPause()) {
+      viewport.scrollLeft += (speed * dt) / 1000;
+      wrapScroll();
+    }
+    requestAnimationFrame(tick);
+  };
+
+  const pause = () => {
+    paused = true;
+  };
+  const resume = () => {
+    paused = false;
+  };
+
+  root.addEventListener("focusin", pause);
+  root.addEventListener("focusout", (event) => {
+    if (!root.contains(event.relatedTarget)) resume();
+  });
+  viewport.addEventListener("pointerdown", pause);
+  viewport.addEventListener("pointerup", resume);
+  viewport.addEventListener("pointercancel", resume);
+  viewport.addEventListener("scroll", wrapScroll, { passive: true });
+
+  requestAnimationFrame(tick);
+}
+
+initEduMarquee();
+
 document.addEventListener("keydown", (event) => {
   if (!lightbox || lightbox.hidden) return;
   if (event.key === "Escape") {
