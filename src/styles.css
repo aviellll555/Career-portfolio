@@ -1588,22 +1588,73 @@ main {
 
 .tools-bar {
   margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 20px;
-  padding: 16px 18px;
+  padding: 16px 16px 14px;
   background: #fff;
-  border: 1px solid rgba(25, 45, 92, 0.28);
+  border: 1px solid rgba(25, 45, 92, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
 }
 
-.tools-bar p {
+.tools-label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.tools-logos {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 6px 12px 6px 8px;
+  background: #f6f8fb;
+  border: 1px solid rgba(20, 42, 79, 0.12);
+  border-radius: 999px;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.tool-pill img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.tool-pill-office .office-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tool-pill-office img {
+  width: 22px;
+  height: 22px;
+}
+
+.tools-langs {
+  margin: 12px 0 0;
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink2);
 }
 
-.tools-bar strong {
+.tools-langs strong {
   color: var(--navy);
 }
 
@@ -1800,7 +1851,6 @@ body.lightbox-open {
   }
 
   .stamps.certs,
-  .tools-bar,
   .cred-list-certs {
     grid-template-columns: 1fr 1fr;
   }
@@ -1924,7 +1974,6 @@ body.lightbox-open {
   }
 
   .case-grid,
-  .tools-bar,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -1961,6 +2010,20 @@ body.lightbox-open {
 
   .marquee-logo.is-banner .marquee-logo-frame {
     width: 220px;
+  }
+
+  .tools-bar {
+    padding: 14px 12px 12px;
+  }
+
+  .tool-pill {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 5px 10px 5px 7px;
+  }
+
+  .tools-langs {
+    font-size: 14.5px;
   }
 
   .marquee-popover {
