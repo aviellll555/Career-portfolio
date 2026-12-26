@@ -69,6 +69,14 @@ const isoStage = document.querySelector("[data-iso-stage]");
 const stageCards = Array.from(document.querySelectorAll("[data-stage-card]"));
 const stageButtons = Array.from(document.querySelectorAll("[data-stage-btn]"));
 const STAGE_BY_ID = { ch1: "a", ch2: "b", ch3: "c", qc: "d" };
+const STAGE_LABELS = {
+  a: "שלב A · יסודות וקומת קרקע",
+  b: "שלב B · שלד בטון ועגורן",
+  c: "שלב C · חיפוי וגמרים",
+  d: "שלב D · מגדל מגורים גמור",
+};
+const stageLabel = document.querySelector("[data-stage-label]");
+const stageImages = Array.from(document.querySelectorAll("[data-stage-img]"));
 let activeStage = "a";
 let jumping = false;
 
@@ -97,10 +105,12 @@ function setStage(stage) {
     button.classList.toggle("is-active", on);
     button.setAttribute("aria-selected", String(on));
   });
-  document.querySelectorAll(".iso-pin").forEach((pin) => {
-    const id = pin.getAttribute("data-pin");
-    pin.classList.toggle("is-active", STAGE_BY_ID[id] === stage);
+  stageImages.forEach((image) => {
+    image.classList.toggle("is-active", image.dataset.stageImg === stage);
   });
+  if (stageLabel && STAGE_LABELS[stage]) {
+    stageLabel.textContent = STAGE_LABELS[stage];
+  }
 }
 
 function highlightTarget(id) {
@@ -164,9 +174,9 @@ function updateStageFromScroll() {
   setStage(active.dataset.stageCard);
 }
 
-document.querySelectorAll("[data-pin], [data-jump]").forEach((control) => {
+document.querySelectorAll("[data-jump]").forEach((control) => {
   control.addEventListener("click", (event) => {
-    const id = control.getAttribute("data-pin") || control.getAttribute("data-jump");
+    const id = control.getAttribute("data-jump");
     if (!id || !document.getElementById(id)) return;
     event.preventDefault();
     jumpToChapter(id);
